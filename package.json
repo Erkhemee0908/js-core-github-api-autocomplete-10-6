@@ -2,7 +2,7 @@
   "name": "webpack-static-template",
   "version": "1.0.0",
   "private": true,
-  "description": "Webpack 5 starter for static sites: HTML, SCSS, JavaScript",
+  "description": "github-api-autocomplete task by Eric",
   "keywords": [
     "web",
     "scss",
@@ -11,7 +11,7 @@
     "webpack"
   ],
   "license": "ISC",
-  "author": "Habsida",
+  "author": "Enkhtaivan Erkhembayar",
   "scripts": {
     "start": "webpack serve --mode development",
     "build": "webpack --mode production",

@@ -1,14 +1,128 @@
-// Every block file loads the variables it uses: @use is file-scoped
-@use '../variables' as vars;
-
-body {
-  padding: 1rem;
+@use '../variables' as *;
+* {
+  font-family: 'Roboto', sans-serif;
   margin: 0;
-  font-family: Comic, sans-serif;
-  background-color: vars.$background;
-  color: vars.$text;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+.header {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 20%;
+}
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: start;
+  height: 80%;
+  gap: 180px;
 }
 
-h3 {
-  color: vars.$accent;
+/* Search input and dropdown */
+.search {
+  position: relative;
+  width: $search-width;
+  max-width: 90vw;
+}
+
+.search__input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  font-size: 16px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  outline: none;
+
+  &:focus {
+    border-color: #4a7dff;
+    box-shadow: 0 0 0 3px rgba(74, 125, 255, 0.2);
+  }
+}
+
+.search__suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  margin-top: 4px;
+  padding: 0;
+  list-style: none;
+  max-height: 240px;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+  // Hidden when the list has no items
+  &:empty {
+    display: none;
+  }
+
+  li {
+    padding: 8px 12px;
+    cursor: pointer;
+
+    &:hover,
+    &:focus {
+      background: #f0f5ff;
+    }
+  }
+}
+
+/* Added repositories list */
+#added-repos {
+  width: $search-width;
+  max-width: 90vw;
+  max-height: 50%;
+  margin-top: 24px;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+}
+
+.added-repos__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.added-repos__name {
+  flex: 1;
+  min-width: 0; // allows ellipsis inside a flex child
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.added-repos__owner,
+.added-repos__stars {
+  font-size: 14px;
+  color: #666;
+  white-space: nowrap;
+}
+
+.added-repos__delete {
+  padding: 4px 6px;
+  border: none;
+  background: none;
+  font-size: 18px;
+  line-height: 1;
+  color: #c00;
+  cursor: pointer;
+
+  &:hover {
+    color: #900;
+  }
 }

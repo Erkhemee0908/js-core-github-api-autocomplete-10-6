@@ -1,13 +1,47 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href="./img/webpack.svg" type="image/svg+xml" />
-    <title><%= htmlWebpackPlugin.options.title %></title>
-  </head>
-  <body>
-    <img src="./img/webpack.svg" alt="Webpack Logo" width="200" />
-    <h3>Welcome to Webpack 5 starter</h3>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="./img/webpack.svg" type="image/svg+xml" />
+  <title>
+    <%= htmlWebpackPlugin.options.title %>
+  </title>
+</head>
+
+<body>
+  <header class="header">
+    <h1 class="header__title">github-api-autocomplete</h1>
+    <h2 class="header__subtitle">Javascript core task 10-5</h2>
+    <h3 class="header_author">-- Eric --</h3>
+  </header>
+  <main class="main">
+    <div class="search">
+      <input type="text" name="search__input" id="search__input" class="search__input">
+      <ul id="search__suggestions" class="search__suggestions">
+        <li>facebook/react</li>
+        <li>vuejs/vue</li>
+        <li>angular/angular</li>
+        <li>vuejs/vue</li>
+        <li>angular/angular</li>
+      </ul>
+    </div>
+    <ul id="added-repos">
+      <li class="added-repos__item">
+        <span class="added-repos__name">react</span>
+        <span class="added-repos__owner">facebook</span>
+        <span class="added-repos__stars">★ 230000</span>
+        <button class="added-repos__delete" data-id="1">×</button>
+      </li>
+      <li class="added-repos__item">
+        <span class="added-repos__name">vue</span>
+        <span class="added-repos__owner">vuejs</span>
+        <span class="added-repos__stars">★ 208000</span>
+        <button class="added-repos__delete" data-id="2">×</button>
+      </li>
+    </ul>
+  </main>
+</body>
+
 </html>
