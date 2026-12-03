@@ -15,7 +15,7 @@ export const renderSuggestions = (container, repos, onSelect = () => {}) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'search__suggestion';
-    button.textContent = repo.full_name;
+    button.textContent = repo.name;
     button.addEventListener('click', () => onSelect(repo));
 
     item.append(button);
