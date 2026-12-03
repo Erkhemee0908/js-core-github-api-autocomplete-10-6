@@ -29,57 +29,63 @@ body {
   position: relative;
   width: $search-width;
   max-width: 90vw;
-}
 
-.search__input {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 10px 12px;
-  font-size: 16px;
-  border: 1px solid #bbb;
-  border-radius: 6px;
-  outline: none;
+  &__input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    font-size: 16px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    outline: none;
 
-  &:focus {
-    border-color: #4a7dff;
-    box-shadow: 0 0 0 3px rgba(74, 125, 255, 0.2);
-  }
-}
-
-.search__suggestions {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  z-index: 10;
-  margin-top: 4px;
-  padding: 0;
-  list-style: none;
-  max-height: 240px;
-  overflow-y: auto;
-  background: #fff;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-
-  // Hidden when the list has no items
-  &:empty {
-    display: none;
-  }
-
-  li {
-    padding: 8px 12px;
-    cursor: pointer;
-
-    &:hover,
     &:focus {
-      background: #f0f5ff;
+      border-color: #4a7dff;
+      box-shadow: 0 0 0 3px rgba(74, 125, 255, 0.2);
     }
+  }
+
+  &__suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    margin-top: 4px;
+    padding: 0;
+    list-style: none;
+    max-height: 240px;
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+    // Hidden when the list has no items
+    &:empty {
+      display: none;
+    }
+
+    li {
+      padding: 8px 12px;
+      cursor: pointer;
+
+      &:hover,
+      &:focus {
+        background: #f0f5ff;
+      }
+    }
+  }
+
+  &__message {
+    margin-top: 6px;
+    font-size: 14px;
+    color: #c00;
   }
 }
 
 /* Added repositories list */
-#added-repos {
+.added-repos {
   width: $search-width;
   max-width: 90vw;
   max-height: 50%;
@@ -87,42 +93,42 @@ body {
   padding: 0;
   list-style: none;
   overflow-y: auto;
-}
 
-.added-repos__item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 12px;
-  border-bottom: 1px solid #eee;
-}
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-bottom: 1px solid #eee;
+  }
 
-.added-repos__name {
-  flex: 1;
-  min-width: 0; // allows ellipsis inside a flex child
-  font-weight: 600;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
+  &__name {
+    flex: 1;
+    min-width: 0; // allows ellipsis inside a flex child
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 
-.added-repos__owner,
-.added-repos__stars {
-  font-size: 14px;
-  color: #666;
-  white-space: nowrap;
-}
+  &__owner,
+  &__stars {
+    font-size: 14px;
+    color: #666;
+    white-space: nowrap;
+  }
 
-.added-repos__delete {
-  padding: 4px 6px;
-  border: none;
-  background: none;
-  font-size: 18px;
-  line-height: 1;
-  color: #c00;
-  cursor: pointer;
+  &__delete {
+    padding: 4px 6px;
+    border: none;
+    background: none;
+    font-size: 18px;
+    line-height: 1;
+    color: #c00;
+    cursor: pointer;
 
-  &:hover {
-    color: #900;
+    &:hover {
+      color: #900;
+    }
   }
 }

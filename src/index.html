@@ -19,28 +19,10 @@
   <main class="main">
     <div class="search">
       <input type="text" name="search__input" id="search__input" class="search__input">
-      <ul id="search__suggestions" class="search__suggestions">
-        <li>facebook/react</li>
-        <li>vuejs/vue</li>
-        <li>angular/angular</li>
-        <li>vuejs/vue</li>
-        <li>angular/angular</li>
-      </ul>
+      <p id="search__message" class="search__message" role="alert" hidden></p>
+      <ul id="search__suggestions" class="search__suggestions"></ul>
     </div>
-    <ul id="added-repos">
-      <li class="added-repos__item">
-        <span class="added-repos__name">react</span>
-        <span class="added-repos__owner">facebook</span>
-        <span class="added-repos__stars">★ 230000</span>
-        <button class="added-repos__delete" data-id="1">×</button>
-      </li>
-      <li class="added-repos__item">
-        <span class="added-repos__name">vue</span>
-        <span class="added-repos__owner">vuejs</span>
-        <span class="added-repos__stars">★ 208000</span>
-        <button class="added-repos__delete" data-id="2">×</button>
-      </li>
-    </ul>
+    <ul id="added-repos"></ul>
   </main>
 </body>
 
