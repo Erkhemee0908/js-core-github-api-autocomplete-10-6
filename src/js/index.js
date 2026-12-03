@@ -5,7 +5,7 @@ import { renderSuggestions, renderAddedRepos, showMessage } from './render.js';
 
 // ---------- Globals ----------
 
-const DEBOUNCE_DELAY = 200;
+const DEBOUNCE_DELAY = 250;
 
 const input = document.getElementById('search__input');
 const suggestions = document.getElementById('search__suggestions');

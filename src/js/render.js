@@ -22,10 +22,9 @@ export const renderSuggestions = (container, repos, onSelect = () => {}) => {
     container.append(item);
   });
 };
-
 /**
  * Rebuilds the added repositories list from the selected repos array.
- * Each row shows the name, owner, star count, and a delete button.
+ * Each card shows the labeled name, owner, and star count, plus a delete button.
  *
  * @param {HTMLUListElement} container - The #added-repos <ul> element.
  * @param {Array<Object>} repos - Simplified repository objects.
@@ -38,17 +37,21 @@ export const renderAddedRepos = (container, repos, onDelete = () => {}) => {
     const item = document.createElement('li');
     item.className = 'added-repos__item';
 
-    const name = document.createElement('span');
-    name.className = 'added-repos__name';
-    name.textContent = repo.name;
+    const info = document.createElement('div');
+    info.className = 'added-repos__info';
 
-    const owner = document.createElement('span');
-    owner.className = 'added-repos__owner';
-    owner.textContent = repo.owner;
+    const lines = [
+      `Name: ${repo.name}`,
+      `Owner: ${repo.owner}`,
+      `Stars: ${repo.stars}`
+    ];
 
-    const stars = document.createElement('span');
-    stars.className = 'added-repos__stars';
-    stars.textContent = `★ ${repo.stars}`;
+    lines.forEach((text) => {
+      const line = document.createElement('p');
+      line.className = 'added-repos__line';
+      line.textContent = text;
+      info.append(line);
+    });
 
     const deleteBtn = document.createElement('button');
     deleteBtn.className = 'added-repos__delete';
@@ -56,11 +59,10 @@ export const renderAddedRepos = (container, repos, onDelete = () => {}) => {
     deleteBtn.textContent = '×';
     deleteBtn.addEventListener('click', () => onDelete(repo.id));
 
-    item.append(name, owner, stars, deleteBtn);
+    item.append(info, deleteBtn);
     container.append(item);
   });
 };
-
 /**
  * Shows a message in the given element, or hides it when text is empty.
  *
