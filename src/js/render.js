@@ -1,18 +1,24 @@
 /**
- * Replaces the dropdown items with one <li> per repository.
+ * Replaces the dropdown items with one button per repository, wrapped in an <li>.
  * An empty array clears the list, and the CSS :empty rule hides the dropdown.
  *
  * @param {HTMLUListElement} container - The dropdown <ul> element.
  * @param {Array<Object>} repos - Repositories returned by the search.
- * @param {Function} onSelect - Called with the repository when an item is clicked.
+ * @param {Function} onSelect - Called with the repository when a suggestion is chosen.
  */
 export const renderSuggestions = (container, repos, onSelect = () => {}) => {
   container.textContent = '';
 
   repos.forEach((repo) => {
     const item = document.createElement('li');
-    item.textContent = repo.full_name;
-    item.addEventListener('click', () => onSelect(repo));
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'search__suggestion';
+    button.textContent = repo.full_name;
+    button.addEventListener('click', () => onSelect(repo));
+
+    item.append(button);
     container.append(item);
   });
 };
