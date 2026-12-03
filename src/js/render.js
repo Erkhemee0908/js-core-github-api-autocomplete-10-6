@@ -56,7 +56,7 @@ export const renderAddedRepos = (container, repos, onDelete = () => {}) => {
     const deleteBtn = document.createElement('button');
     deleteBtn.className = 'added-repos__delete';
     deleteBtn.type = 'button';
-    deleteBtn.textContent = '×';
+    deleteBtn.setAttribute('aria-label', `Delete ${repo.name}`);
     deleteBtn.addEventListener('click', () => onDelete(repo.id));
 
     item.append(info, deleteBtn);
