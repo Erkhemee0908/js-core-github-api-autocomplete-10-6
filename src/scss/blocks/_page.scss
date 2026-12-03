@@ -10,7 +10,7 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 20px;
-  padding: 20px 0;
+  background: #c4c4c4;
 }
 
 /* Main container: 660 x 763 px, 45px gap between search and list */
@@ -75,11 +75,6 @@ body {
       background: #e3e3e3;
       border: 2px solid #000;
     }
-
-    // Neighbouring items share one border line
-    li + li {
-      margin-top: -2px;
-    }
   }
 
   // Suggestion button inside each <li>
@@ -98,6 +93,10 @@ body {
     color: #000;
     text-align: left;
     cursor: pointer;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 
     &:hover,
     &:focus {
